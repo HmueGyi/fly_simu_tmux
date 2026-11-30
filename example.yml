@@ -1,0 +1,53 @@
+# Start with:
+#   tmuxinator start -p ~/Desktop/cherry_thin/src/ct_uav_movement_tester/tmuxinator/ct_uav_movement_tester.yml
+name: B Y N T E C H
+root: ~/
+
+pre_window: export PS1=" \\[$(tput sgr0)\\]\\[$(tput bold)\\]\\[\\033[38;5;45m\\]>>>\\[$(tput sgr0)\\] \\[$(tput sgr0)\\]"
+
+startup_window: RunnerMode
+
+windows:
+  - Drone1Runner:
+      root: ~/
+      panes:
+        - clear; cd ~/Desktop/PX4-Autopilot; PX4_SYS_AUTOSTART=4001 PX4_GZ_WORLD=lawn PX4_SIM_MODEL=gz_x500_mono_cam ./build/px4_sitl_default/bin/px4 -i 1
+  - Drone2Follower:
+      root: ~/
+      panes:
+      - clear; cd ~/Desktop/PX4-Autopilot; sleep 8; PX4_GZ_STANDALONE=1 PX4_GZ_WORLD=lawn PX4_SYS_AUTOSTART=4002 PX4_GZ_MODEL_POSE="-1,0,0,0,0,0" PX4_SIM_MODEL=gz_x500_mono_cam ./build/px4_sitl_default/bin/px4 -i 2
+  - QGC:
+      root: ~/
+      panes:
+        - clear; sleep 10; ~/Desktop/cherry_thin/QGroundControl.AppImage
+  - PX4Bridge:
+      root: ~/
+      panes:
+        - clear; source /opt/ros/humble/setup.bash; source ~/Desktop/cherry_thin/install/setup.bash; MicroXRCEAgent udp4 -p 8888
+  - GzBridge:
+      root: ~/
+      panes:
+        # Runner (x500_four_cams_1): front also bridged to /uav_1/camera/image, all four feed four_cameras.launch.py
+        - clear; source /opt/ros/humble/setup.bash; source ~/Desktop/cherry_thin/install/setup.bash; sleep 12; ros2 run ros_gz_image image_bridge /world/lawn/model/x500_four_cams_1/model/front_camera/link/camera_link/sensor/camera/image --ros-args -r __node:=uav_1_camera_bridge -r /world/lawn/model/x500_four_cams_1/model/front_camera/link/camera_link/sensor/camera/image:=/uav_1/camera/image
+        - clear; source /opt/ros/humble/setup.bash; source ~/Desktop/cherry_thin/install/setup.bash; sleep 12; ros2 run ros_gz_image image_bridge /world/lawn/model/x500_four_cams_1/model/front_camera/link/camera_link/sensor/camera/image --ros-args -r __node:=uav_1_front_bridge -r /world/lawn/model/x500_four_cams_1/model/front_camera/link/camera_link/sensor/camera/image:=/front/image_raw
+        - clear; source /opt/ros/humble/setup.bash; source ~/Desktop/cherry_thin/install/setup.bash; sleep 12; ros2 run ros_gz_image image_bridge /world/lawn/model/x500_four_cams_1/model/back_camera/link/camera_link/sensor/camera/image --ros-args -r __node:=uav_1_back_bridge -r /world/lawn/model/x500_four_cams_1/model/back_camera/link/camera_link/sensor/camera/image:=/back/image_raw
+        - clear; source /opt/ros/humble/setup.bash; source ~/Desktop/cherry_thin/install/setup.bash; sleep 12; ros2 run ros_gz_image image_bridge /world/lawn/model/x500_four_cams_1/model/left_camera/link/camera_link/sensor/camera/image --ros-args -r __node:=uav_1_left_bridge -r /world/lawn/model/x500_four_cams_1/model/left_camera/link/camera_link/sensor/camera/image:=/left/image_raw
+        - clear; source /opt/ros/humble/setup.bash; source ~/Desktop/cherry_thin/install/setup.bash; sleep 12; ros2 run ros_gz_image image_bridge /world/lawn/model/x500_four_cams_1/model/right_camera/link/camera_link/sensor/camera/image --ros-args -r __node:=uav_1_right_bridge -r /world/lawn/model/x500_four_cams_1/model/right_camera/link/camera_link/sensor/camera/image:=/right/image_raw
+        
+        - clear; source /opt/ros/humble/setup.bash; source ~/Desktop/cherry_thin/install/setup.bash; sleep 12; ros2 run ros_gz_image image_bridge /world/lawn/model/x500_mono_cam_2/link/camera_link/sensor/camera/image --ros-args -r /world/lawn/model/x500_mono_cam_2/link/camera_link/sensor/camera/image:=/uav_2/camera/image
+  - RunnerMode:
+      root: ~/
+      panes:
+        - clear; source /opt/ros/humble/setup.bash; source ~/Desktop/cherry_thin/install/setup.bash; sleep 12; ros2 launch ct_joy ct_joy_controller.launch.py px4_namespace:=px4_1
+  # - DetectorAlgorithm:
+  #     root: ~/
+  #     layout: even-horizontal
+  #     panes:
+  #       - clear; source /opt/ros/humble/setup.bash; source ~/Desktop/cherry_thin/install/setup.bash; sleep 18; ros2 run ct_detector ct_detector
+  #       - clear; source /opt/ros/humble/setup.bash; source ~/Desktop/cherry_thin/install/setup.bash; sleep 20; ros2 launch ct_follower_png vision_png.launch.py csv_file_name:=step_2_runner_circle_sine_non_linear_accel
+  # - Viz:
+  #     root: ~/
+  #     layout: even-horizontal
+  #     panes:
+  #       - clear; source /opt/ros/humble/setup.bash; source ~/Desktop/cherry_thin/install/setup.bash; sleep 20; ros2 launch ct_visualizer visualizer.launch.py use_plotjuggler:=false
+  #       - clear; source /opt/ros/humble/setup.bash; source ~/Desktop/cherry_thin/install/setup.bash; sleep 20; ros2 launch ct_visualizer visualizer_top_down_view.launch.py use_plotjuggler:=false # ros2 run rqt_reconfigure rqt_reconfigure
