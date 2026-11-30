@@ -23,12 +23,12 @@ windows:
   - GzBridge:
       root: ~/
       panes:
-        - clear; source /opt/ros/humble/setup.bash; sleep 12; ros2 run ros_gz_bridge parameter_bridge /world/baylands/model/x500_mono_cam_down_lidar2d_front_1/model/down_camera/link/camera_link/sensor/camera/image@sensor_msgs/msg/Image[gz.msgs.Image --ros-args -r __node:=uav_1_down_camera_bridge -r /world/baylands/model/x500_mono_cam_down_lidar2d_front_1/model/down_camera/link/camera_link/sensor/camera/image:=/uav_1/camera/image
-        - clear; source /opt/ros/humble/setup.bash; sleep 12; ros2 run ros_gz_bridge parameter_bridge /world/baylands/model/x500_mono_cam_down_lidar2d_front_1/link/link/sensor/lidar_2d_v2/scan@sensor_msgs/msg/LaserScan[gz.msgs.LaserScan --ros-args -r __node:=uav_1_front_lidar_bridge -r /world/baylands/model/x500_mono_cam_down_lidar2d_front_1/link/link/sensor/lidar_2d_v2/scan:=/uav_1/scan
-  # - RunnerMode:
-  #     root: ~/
-  #     panes:
-  #       - clear; source /opt/ros/humble/setup.bash; source ~/Desktop/cherry_thin/install/setup.bash; sleep 12; ros2 launch ct_joy ct_joy_controller.launch.py px4_namespace:=px4_1
+        # x500_mono_cam_down_lidar2d_front_1: down camera -> /down/image_raw
+        - clear; source /opt/ros/humble/setup.bash; source ~/Desktop/cherry_thin/install/setup.bash; sleep 12; ros2 run ros_gz_image image_bridge /world/baylands/model/x500_mono_cam_down_lidar2d_front_1/model/down_camera/link/camera_link/sensor/camera/image --ros-args -r __node:=down_cam_bridge -r /world/baylands/model/x500_mono_cam_down_lidar2d_front_1/model/down_camera/link/camera_link/sensor/camera/image:=/down/image_raw
+  - RunnerMode:
+      root: ~/
+      panes:
+        - clear; source /opt/ros/humble/setup.bash; source ~/Desktop/cherry_thin/install/setup.bash; sleep 12; ros2 launch ct_joy ct_joy_controller.launch.py px4_namespace:=px4_1
   # - DetectorAlgorithm:
   #     root: ~/
   #     layout: even-horizontal
