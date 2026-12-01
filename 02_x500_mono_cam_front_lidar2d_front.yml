@@ -25,10 +25,10 @@ windows:
       panes:
         # x500_mono_cam_front_lidar2d_front_1: front camera -> /front/image_raw
         - clear; source /opt/ros/humble/setup.bash; source ~/Desktop/cherry_thin/install/setup.bash; sleep 12; ros2 run ros_gz_image image_bridge /world/baylands/model/x500_mono_cam_front_lidar2d_front_1/model/front_camera/link/camera_link/sensor/camera/image --ros-args -r __node:=front_cam_bridge -r /world/baylands/model/x500_mono_cam_front_lidar2d_front_1/model/front_camera/link/camera_link/sensor/camera/image:=/front/image_raw
-  - RunnerMode:
-      root: ~/
-      panes:
-        - clear; source /opt/ros/humble/setup.bash; source ~/Desktop/cherry_thin/install/setup.bash; sleep 12; ros2 launch ct_joy ct_joy_controller.launch.py px4_namespace:=px4_1
+  # - RunnerMode:
+  #     root: ~/
+  #     panes:
+  #       - clear; source /opt/ros/humble/setup.bash; source ~/Desktop/cherry_thin/install/setup.bash; sleep 12; ros2 launch ct_joy ct_joy_controller.launch.py px4_namespace:=px4_1
   # - DetectorAlgorithm:
   #     root: ~/
   #     layout: even-horizontal
