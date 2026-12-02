@@ -11,7 +11,7 @@ windows:
   - Drone:
       root: ~/
       panes:
-        - clear; cd ~/Desktop/PX4-Autopilot; PX4_SYS_AUTOSTART=4001 PX4_GZ_WORLD=baylands PX4_SIM_MODEL=gz_x500_mono_cam_front_lidar2d_front_mono_cam_down_lidar2d_down ./build/px4_sitl_default/bin/px4 -i 1
+        - clear; cd ~/Desktop/PX4-Autopilot; source ./build/px4_sitl_default/rootfs/gz_env.sh; GZ_IP=127.0.0.1 PX4_SYS_AUTOSTART=4001 PX4_GZ_WORLD=baylands PX4_SIM_MODEL=gz_x500_mono_cam_front_lidar2d_front_mono_cam_down_lidar2d_down ./build/px4_sitl_default/bin/px4 -i 1
   - QGC:
       root: ~/
       panes:
